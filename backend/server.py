@@ -406,6 +406,11 @@ def save_output(data):
     BACKEND_OUTPUT.write_text(serialized, encoding="utf-8")
     if FRONTEND_DIR.exists():
         FRONTEND_OUTPUT.write_text(serialized, encoding="utf-8")
+        try:
+            from plot_2d import generate_plots
+            generate_plots(BACKEND_OUTPUT, FRONTEND_DIR / "plots")
+        except Exception as exc:
+            print(f"2D plot warning: {exc}", flush=True)
 
 
 class ReusableServer(ThreadingHTTPServer):
